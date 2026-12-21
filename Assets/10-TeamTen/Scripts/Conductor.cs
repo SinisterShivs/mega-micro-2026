@@ -2,6 +2,8 @@ using UnityEngine;
 
 namespace TeamTen
 {
+    // conductor always runs first
+    [DefaultExecutionOrder(-100)]
     public class Conductor : MonoBehaviour
     {
         public float bpm = 100f;
@@ -10,19 +12,32 @@ namespace TeamTen
         public double secPerBeat { get; private set; } // determined from bpm
         public double songPosition { get; private set; } // the song position, set directly from corresponding variable on Audio object.
 
-        double startDsp;
+        double startDsp; // the time when the song start
+        bool running; // has song begin?
+
+        public void Start()
+        {
+            Begin();
+        }
+
         /*
          * Starts the music, sets secPerBeat
          */
         public void Begin()
         {
             // setting secPerBeat, 60 because 60 seconds per minute
-            secPerBeat = 60 / bpm;
+            secPerBeat = 60.0 / bpm;
+
+            // remember when the song starts
             startDsp = AudioSettings.dspTime;
+
+            running = true;
         }
 
         public void Update()
         {
+            if (!running) return;
+
             // to keep in sync with the audio, account for actual start time and offset
             songPosition = AudioSettings.dspTime - startDsp - offset;
         }
