@@ -223,7 +223,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeamTen.Metronome
   conductor: {fileID: 1295033712}
-  clickSound: {fileID: 8300000, guid: 94777017b4798304d893c949fd17f026, type: 3}
+  beatmapJson: {fileID: 4900000, guid: 820e915f6ed517742a18f1b2db7b4139, type: 3}
+  beatSound: {fileID: 8300000, guid: 5ad3d664260c1c341a6f2b6bdb72ecc5, type: 3}
+  accentSound: {fileID: 8300000, guid: 626c47c203ce99e468bc1ed6671058db, type: 3}
 --- !u!4 &477766773
 Transform:
   m_ObjectHideFlags: 0
