@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Audio;
 
 namespace TeamTen
 {
@@ -7,7 +6,7 @@ namespace TeamTen
     [DefaultExecutionOrder(-100)]
     public class Conductor : MonoBehaviour
     {
-        public float bpm = 100f;
+        public float targetBpm = 100f;
         public float offset = 0f; // seconds of silence before first beat
         public float inputOffset = 0f; // latency compensation for judging
         public double secPerBeat { get; private set; } // determined from bpm
@@ -18,9 +17,11 @@ namespace TeamTen
 
         [Header("Audio")]
         [SerializeField] private AudioClip songAC;
+        [SerializeField] private float songBpm = 120f;
         private AudioSource songAS;
 
-        public void Awake()
+        // Start() so that other objects have time to set up as well.
+        public void Start()
         {
             // Setup for song playback
             songAS = Managers.AudioManager.CreateAudioSource();
@@ -28,6 +29,7 @@ namespace TeamTen
             if (songAS == null) return;
             songAS.clip = songAC;
             songAS.loop = false;
+            
             Begin();
         }
 
@@ -37,13 +39,20 @@ namespace TeamTen
         public void Begin()
         {
             // setting secPerBeat, 60 because 60 seconds per minute
-            secPerBeat = 60.0 / bpm;
+            secPerBeat = 60.0 / targetBpm;
 
             // remember when the song starts
-            startDsp = AudioSettings.dspTime;
+            // +0.1 bc play scheduled time needs to be in future.
+            startDsp = AudioSettings.dspTime + 0.1;
 
-            //Play the song
-            songAS.Play();
+            // set song properties only if there is data for it
+            if (songAS != null && songAC != null && songBpm >= 0f)
+            {
+                songAS.clip = songAC;
+                songAS.loop = false;
+                songAS.pitch = targetBpm / songBpm;
+                songAS.PlayScheduled(startDsp);
+            }
 
             running = true;
         }
