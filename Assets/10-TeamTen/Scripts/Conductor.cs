@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace TeamTen
 {
@@ -15,8 +16,18 @@ namespace TeamTen
         double startDsp; // the time when the song start
         bool running; // has song begin?
 
-        public void Start()
+        [Header("Audio")]
+        [SerializeField] private AudioClip songAC;
+        private AudioSource songAS;
+
+        public void Awake()
         {
+            // Setup for song playback
+            songAS = Managers.AudioManager.CreateAudioSource();
+            Debug.Assert(songAS != null, "Failed to create audioSource!");
+            if (songAS == null) return;
+            songAS.clip = songAC;
+            songAS.loop = false;
             Begin();
         }
 
@@ -30,6 +41,9 @@ namespace TeamTen
 
             // remember when the song starts
             startDsp = AudioSettings.dspTime;
+
+            //Play the song
+            songAS.Play();
 
             running = true;
         }
