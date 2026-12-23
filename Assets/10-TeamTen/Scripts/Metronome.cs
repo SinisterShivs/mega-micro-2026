@@ -10,6 +10,7 @@ namespace TeamTen
         private BeatmapData data;
         private double nextBeatTime;
         private int currentBeatIndex;
+        private bool isRunning;
 
         [SerializeField] private Judge judge;
 
@@ -24,10 +25,10 @@ namespace TeamTen
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         private void Start()
         {
-            Begin();
+
         }
 
-        private void Begin()
+        public void Begin()
         {
             nextBeatTime = 0.0f;
             currentBeatIndex = 0;
@@ -53,7 +54,7 @@ namespace TeamTen
             // avoid infinute playing
             if (conductor.secPerBeat <= 0) return;
 
-            if (conductor.songPosition >= nextBeatTime)
+            if (isRunning && conductor.songPosition >= nextBeatTime)
             {
                 // TODO: play different sound if beat is beat 1
                 PlaySound(currentBeatIndex);
@@ -83,6 +84,11 @@ namespace TeamTen
             }
         }
 
+        public void StopSound()
+        {
+            isRunning = false;
+        }
+
         private void SetupAudioSource()
         {
             // create beatAS
@@ -102,6 +108,8 @@ namespace TeamTen
             // link accentSound to accentAS
             accentAS.clip = accentSound;
             accentAS.loop = false;
+
+            isRunning = true;
         }
     }
 }
