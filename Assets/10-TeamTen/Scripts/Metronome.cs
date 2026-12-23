@@ -9,7 +9,9 @@ namespace TeamTen
         public AudioClip clickSound;
         private AudioSource audioSource;
 
-        private double lastBeat;
+        [SerializeField] private Judge judge;
+
+        public double lastBeat;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -40,7 +42,10 @@ namespace TeamTen
                 audioSource.Play();
 
                 lastBeat += conductor.secPerBeat;
+
             }
+
+
         }
     }
 }
