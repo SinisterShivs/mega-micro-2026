@@ -36,7 +36,7 @@ namespace TeamTen
             SetupAudioSource();
 
             // parse data from beatmapJson
-            data = JsonUtility.FromJson<BeatmapData>(beatmapJson.text);
+            data = JsonUtility.FromJson<BeatmapData>(beatmapJson.text);z
 
             if (data == null || data.events == null)
             {
@@ -64,9 +64,7 @@ namespace TeamTen
 
         private void PlaySound(int currentBeatIndex)
         {
-            int signatureNumerator = data.timeSignature[0];
-
-            lastBeat += conductor.secPerBeat;
+            int signatureNumerator = (data == null || data.timeSignature == null) ? 4 : data.timeSignature[0];
 
             if (currentBeatIndex % signatureNumerator  == 0)
             {
