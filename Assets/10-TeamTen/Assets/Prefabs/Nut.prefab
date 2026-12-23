@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.73809, y: 0.09666, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -82,13 +82,13 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6,
+  m_Sprite: {fileID: 3600830470828440791, guid: 59ac24bc53ed0774ba8f46164342cf07,
     type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.98, y: 1.06}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -105,9 +105,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c28fb27383ff2da49958d95f515f758f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeamTen.NutPath
-  conductor: {fileID: 0}
-  beatmapJson: {fileID: 0}
-  bounceLocation: []
-  beatsPerHop: 1
   arcHeight: 4
   spinPerHop: 270
