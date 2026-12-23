@@ -11,6 +11,9 @@ namespace TeamTen
         private double nextBeatTime;
         private int currentBeatIndex;
 
+        [SerializeField] private Judge judge;
+
+        public double lastBeat;
 
         [Header("Audio")]
         [SerializeField] private AudioClip beatSound; // played on all other beats
@@ -62,6 +65,11 @@ namespace TeamTen
         private void PlaySound(int currentBeatIndex)
         {
             int signatureNumerator = data.timeSignature[0];
+
+                lastBeat += conductor.secPerBeat;
+
+            }
+
 
             if (currentBeatIndex % signatureNumerator  == 0)
             {
