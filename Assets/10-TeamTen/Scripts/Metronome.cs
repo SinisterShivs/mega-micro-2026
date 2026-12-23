@@ -66,10 +66,7 @@ namespace TeamTen
         {
             int signatureNumerator = data.timeSignature[0];
 
-                lastBeat += conductor.secPerBeat;
-
-            }
-
+            lastBeat += conductor.secPerBeat;
 
             if (currentBeatIndex % signatureNumerator  == 0)
             {
