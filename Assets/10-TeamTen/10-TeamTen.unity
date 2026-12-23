@@ -379,6 +379,9 @@ MonoBehaviour:
   clickSound: {fileID: 8300000, guid: 94777017b4798304d893c949fd17f026, type: 3}
   judge: {fileID: 477766774}
   lastBeat: 0
+  beatmapJson: {fileID: 4900000, guid: 820e915f6ed517742a18f1b2db7b4139, type: 3}
+  beatSound: {fileID: 8300000, guid: c71d80503a8384d46a3d67ec77fe7613, type: 3}
+  accentSound: {fileID: 8300000, guid: 111e60957865d3e47b2fb96783df0716, type: 3}
 --- !u!4 &477766773
 Transform:
   m_ObjectHideFlags: 0
@@ -388,7 +391,7 @@ Transform:
   m_GameObject: {fileID: 477766771}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 352.2, y: 188.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -518,8 +521,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57975ed1ccb8d864cbdefe3e474250e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeamTen.Conductor
-  bpm: 100
-  offset: 1
+  targetBpm: 120
+  inputOffset: 10
+  songAC: {fileID: 8300000, guid: 4f81e6c4300d54b42a0b246abd9bb13f, type: 3}
+  songBpm: 120
 --- !u!4 &1295033713
 Transform:
   m_ObjectHideFlags: 0
@@ -529,7 +534,7 @@ Transform:
   m_GameObject: {fileID: 1295033711}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 352.2, y: 188.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
