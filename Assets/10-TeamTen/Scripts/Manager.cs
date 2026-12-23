@@ -10,6 +10,8 @@ namespace TeamTen
         [SerializeField] private Metronome _metronome;
         [SerializeField] private Judge _judge;
 
+        [SerializeField] private DisplayText _displayText;
+
         public bool isRunning = false;
         public bool inputPressed = false;
 
@@ -45,11 +47,13 @@ namespace TeamTen
         {
             if (isRunning)
             {
+                _displayText.showScore(totalScore, minScoreNeeded);
                 CheckKeyPressed();
             }
             if (totalScore >= minScoreNeeded)
             {
-                Debug.Log("You win!");
+                //Debug.Log("You win!");
+                _displayText.showWin();
                 StopGame();
             }
 
@@ -60,8 +64,12 @@ namespace TeamTen
             isRunning = false;
             _metronome.StopSound();
             _judge.StopScoring();
-            Debug.Log("Game set!");
-            Debug.Log($"Score: {totalScore}");
+            if (totalScore < minScoreNeeded)
+            {
+                _displayText.showLose();
+            }
+            //Debug.Log("Game set!");
+            //Debug.Log($"Score: {totalScore}");
         }
 
         public void CheckKeyPressed()

@@ -12,7 +12,7 @@ namespace TeamTen
 
         // Score metrics
         public float inputOffset = 0.373f; // latency compensation for judging
-        private float scoreRange = 0.2f;
+        private float scoreRange = 0.4f;
         private int[] scores;
         
 
