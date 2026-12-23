@@ -19,7 +19,12 @@ namespace TeamTen
         private AudioSource accentAS;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+        private void Start()
+        {
+            Begin();
+        }
+
+        private void Begin()
         {
             nextBeatTime = 0.0f;
             currentBeatIndex = 0;
@@ -30,7 +35,7 @@ namespace TeamTen
             // parse data from beatmapJson
             data = JsonUtility.FromJson<BeatmapData>(beatmapJson.text);
 
-            if (data == null || data.beats == null)
+            if (data == null || data.events == null)
             {
                 Debug.Log("No BeatmapData!");
                 return;

@@ -6,7 +6,7 @@ namespace TeamTen
     public class BeatmapData
     {
         public int[] timeSignature;
-        public int[] beats;
+        public BeatEvent[] events;
     }
 }
 
