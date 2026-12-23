@@ -53,8 +53,8 @@ namespace TeamTen
             {
                 if (!inputPressed)
                 {
-                    GetBeatScore();
-                    Debug.Log("Space pressed!");
+                    
+                    Debug.Log(GetBeatScore());
                 } 
                 else
                 {
