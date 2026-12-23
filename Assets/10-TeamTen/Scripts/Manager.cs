@@ -67,9 +67,13 @@ namespace TeamTen
             if (totalScore < minScoreNeeded)
             {
                 _displayText.showLose();
+                Managers.MinigamesManager.DeclareCurrentMinigameLost();
             }
-            //Debug.Log("Game set!");
-            //Debug.Log($"Score: {totalScore}");
+            else
+            {
+                Managers.MinigamesManager.DeclareCurrentMinigameWon();
+            }
+            Managers.MinigamesManager.EndCurrentMinigame();
         }
 
         public void CheckKeyPressed()

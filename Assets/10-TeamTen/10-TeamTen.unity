@@ -357,6 +357,7 @@ MonoBehaviour:
   _metronome: {fileID: 477766772}
   _judge: {fileID: 477766774}
   _displayText: {fileID: 419615103}
+  _mm: {fileID: 1290887638}
   isRunning: 0
   inputPressed: 0
   totalScore: 0
@@ -680,6 +681,18 @@ Camera:
     type: 3}
   m_PrefabInstance: {fileID: 910153096}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1290887638 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 21403712310278605, guid: 299268e851095ea429ce927bf2bef866,
+    type: 3}
+  m_PrefabInstance: {fileID: 246273527}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02682184d87a2b24591da605a0097f0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1295033711
 GameObject:
   m_ObjectHideFlags: 0
