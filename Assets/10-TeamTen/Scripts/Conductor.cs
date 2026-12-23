@@ -9,11 +9,12 @@ namespace TeamTen
         [SerializeField] private float targetBpm = 120f;
         private float offset = 0.1f; // seconds of silence before first beat
 
-        private float playbackSpeed = 1;
+        public float playbackSpeed = 1f;
 
         public float inputOffset = 0f; // latency compensation for judging
         public double secPerBeat { get; private set; } // determined from bpm
         public double songPosition { get; private set; } // the song position, set directly from corresponding variable on Audio object.
+        public double clipLength; // the default length of the song, without accounting for pitch.
 
         double startDsp; // the time when the song start
         bool running; // has song begin?
@@ -33,7 +34,6 @@ namespace TeamTen
             Debug.Assert(songAS != null, "Failed to create audioSource!");
             if (songAS == null) return;
             
-            Begin();
         }
 
         /*
@@ -54,6 +54,7 @@ namespace TeamTen
                 songAS.clip = songAC;
                 songAS.loop = false;
                 songAS.pitch = playbackSpeed;
+                clipLength = songAS.clip.length;
                 songAS.PlayScheduled(startDsp);
             }
 
