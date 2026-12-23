@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 namespace TeamTen
 {
@@ -8,6 +9,12 @@ namespace TeamTen
         [SerializeField] private Conductor _conductor;
         [SerializeField] private Metronome _metronome;
         [SerializeField] private Judge _judge;
+
+        public bool isRunning = false;
+        public bool inputPressed = false;
+
+        public int totalScore = 0;
+        private int minScoreNeeded = 4;
 
         private float audioWaitTime = 1f;
 
@@ -20,7 +27,9 @@ namespace TeamTen
         public void StartGame()
         {
             _metronome.Begin();
+            _judge.Begin();
             StartCoroutine(PlayAudio());
+            isRunning = true;
         }
 
         IEnumerator PlayAudio()
@@ -34,13 +43,50 @@ namespace TeamTen
         // Update is called once per frame
         void Update()
         {
+            if (isRunning)
+            {
+                CheckKeyPressed();
+            }
+            if (totalScore >= minScoreNeeded)
+            {
+                Debug.Log("You win!");
+                StopGame();
+            }
 
         }
 
         public void StopGame()
         {
+            isRunning = false;
             _metronome.StopSound();
+            _judge.StopScoring();
             Debug.Log("Game set!");
+            Debug.Log($"Score: {totalScore}");
+        }
+
+        public void CheckKeyPressed()
+        {
+            if (Input.GetButtonDown("Space"))
+            {
+                if (!inputPressed)
+                {
+                    //GetBeatScore();
+                    int result = _judge.GetBeatScore();
+                    //Debug.Log(result);
+                    if (result == 1)
+                    {
+                        totalScore++;
+                    }
+                }
+                else
+                {
+                    inputPressed = true;
+                }
+            }
+            else
+            {
+                inputPressed = false;
+            }
         }
     }
 

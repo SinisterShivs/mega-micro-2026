@@ -7,11 +7,10 @@ namespace TeamTen
     public class Conductor : MonoBehaviour
     {
         [SerializeField] private float targetBpm = 120f;
-        private float offset = 0.1f; // seconds of silence before first beat
+        private float playbackOffset = 0.1f; // seconds of silence before first beat
 
         public float playbackSpeed = 1f;
 
-        public float inputOffset = 0f; // latency compensation for judging
         public double secPerBeat { get; private set; } // determined from bpm
         public double songPosition { get; private set; } // the song position, set directly from corresponding variable on Audio object.
         public double clipLength; // the default length of the song, without accounting for pitch.
@@ -66,7 +65,12 @@ namespace TeamTen
             if (!running) return;
 
             // to keep in sync with the audio, account for actual start time and offset
-            songPosition = AudioSettings.dspTime - startDsp - offset;
+            songPosition = AudioSettings.dspTime - startDsp - playbackOffset;
+        }
+
+        public double getOffset()
+        {
+            return playbackOffset;
         }
     }
 }
