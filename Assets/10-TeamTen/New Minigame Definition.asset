@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: New Minigame Definition
   m_EditorClassIdentifier: Assembly-CSharp::MinigameDefinition
   sceneName: 10-TeamTen
-  gameTime: 0
+  gameTime: 15000
   instruction: Press Spacebar In Rhythm!
   title: Nutcrack Rhythm
   creditsText: Made by Liam Tong and Eric Tee

@@ -359,7 +359,6 @@ MonoBehaviour:
   isRunning: 0
   inputPressed: 0
   totalScore: 0
-  minScoreNeeded: 3
 --- !u!1 &419615099
 GameObject:
   m_ObjectHideFlags: 0
@@ -923,3 +922,4 @@ SceneRoots:
   - {fileID: 1411749629}
   - {fileID: 1681044945}
   - {fileID: 147771185}
+  - {fileID: 331866605}
