@@ -13,6 +13,7 @@ namespace TeamTen
         // Score metrics
         public float inputOffset = 0f; // latency compensation for judging
         private float scoreFactor = 1f;
+        private bool inputPressed = false;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -30,7 +31,7 @@ namespace TeamTen
         // Update is called once per frame
         void Update()
         {
-            GetBeatScore();
+            checkKeyPressed();
         }
 
         public double GetBeatScore()
@@ -46,6 +47,26 @@ namespace TeamTen
 
             return 1 - absError / (conductor.secPerBeat / 2);
         }
+
+        public void checkKeyPressed() {
+            if (Input.GetButtonDown("Space"))
+            {
+                if (!inputPressed)
+                {
+                    GetBeatScore();
+                    Debug.Log("Space pressed!");
+                } 
+                else
+                {
+                    inputPressed = true;
+                }
+            }
+            else
+            {
+                inputPressed = false;
+            }
+        }
+
     }
 }
 
