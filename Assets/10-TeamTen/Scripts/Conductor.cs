@@ -6,8 +6,11 @@ namespace TeamTen
     [DefaultExecutionOrder(-100)]
     public class Conductor : MonoBehaviour
     {
-        public float targetBpm = 120f;
-        [SerializeField] private float offset = 0.5f; // seconds of silence before first beat
+        [SerializeField] private float targetBpm = 120f;
+        private float offset = 0.1f; // seconds of silence before first beat
+
+        private float playbackSpeed = 1;
+
         public float inputOffset = 0f; // latency compensation for judging
         public double secPerBeat { get; private set; } // determined from bpm
         public double songPosition { get; private set; } // the song position, set directly from corresponding variable on Audio object.
@@ -23,12 +26,12 @@ namespace TeamTen
         // Start() so that other objects have time to set up as well.
         public void Start()
         {
+            playbackSpeed = targetBpm / songBpm;
+
             // Setup for song playback
             songAS = Managers.AudioManager.CreateAudioSource();
             Debug.Assert(songAS != null, "Failed to create audioSource!");
             if (songAS == null) return;
-            songAS.clip = songAC;
-            songAS.loop = false;
             
             Begin();
         }
@@ -50,7 +53,7 @@ namespace TeamTen
             {
                 songAS.clip = songAC;
                 songAS.loop = false;
-                songAS.pitch = targetBpm / songBpm;
+                songAS.pitch = playbackSpeed;
                 songAS.PlayScheduled(startDsp);
             }
 
