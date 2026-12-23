@@ -7,66 +7,80 @@ namespace TeamTen
 {
     public class Judge : MonoBehaviour
     {
-        public Conductor conductor;
+        [SerializeField] private Conductor conductor;
         [SerializeField] private Metronome metronome;
 
         // Score metrics
-        public float inputOffset = 0f; // latency compensation for judging
-        private float scoreFactor = 1f;
-        private bool inputPressed = false;
+        public float inputOffset = 0.373f; // latency compensation for judging
+        private float scoreRange = 0.2f;
+        private int[] scores;
+        
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             Debug.Assert(metronome != null, "Metronome not found!");
             if (metronome == null) return;
-            Begin();
         }
 
         public void Begin()
         {
-
+            scores = metronome.loadScoreTable();
         }
 
         // Update is called once per frame
         void Update()
         {
-            checkKeyPressed();
+
         }
 
-        public double GetBeatScore()
+        public void StopScoring()
         {
-            // Score = time of input (song.position) / correct time
-            // correct time = metronome.lastBeat + conductor.secPerBeat;
-            // beatmap index = correct time - offset / secPerBeat
-
-            double timeOfInput = conductor.songPosition - inputOffset;
-            double beatIndex = Math.Round(timeOfInput / conductor.secPerBeat);
-            double closestBeat = beatIndex * conductor.secPerBeat;
-            double absError = Math.Abs(timeOfInput - closestBeat);
-
-            return 1 - absError / (conductor.secPerBeat / 2);
         }
 
-        public void checkKeyPressed() {
-            if (Input.GetButtonDown("Space"))
+        public int GetBeatScore()
+        {
+            double timeOfInput = conductor.songPosition - inputOffset;
+            int beatIndex = (int) Math.Round(timeOfInput / conductor.secPerBeat);
+            // check if song finished or hasn't started
+            if (beatIndex < 0 || beatIndex >= scores.Length)
             {
-                if (!inputPressed)
-                {
-                    
-                    Debug.Log(GetBeatScore());
-                } 
-                else
-                {
-                    inputPressed = true;
-                }
+                return 0;
+            }
+            double signedError = timeOfInput - beatIndex * conductor.secPerBeat;
+            Debug.Log($"beat {beatIndex}, error {signedError * 1000:F0} ms");
+            // Check if beat previously pressed
+            if (scores[beatIndex] != 0)
+            {
+                Debug.Log("Already pressed!");
+                //scores[beatIndex] = -1;
+                return -1;
+            } 
+            // Check if scoring is needed
+
+            else if (!metronome.GetBeatType(beatIndex).Equals("input"))
+            {
+                return 0;
             }
             else
             {
-                inputPressed = false;
+                double absError = Math.Abs(timeOfInput - beatIndex * conductor.secPerBeat);
+                // Updates the correct beat pressed depending on if the timing is within a certain range
+                double finalScore = 1 - absError / (conductor.secPerBeat / 2);
+                Debug.Log(finalScore);
+                int result = (finalScore >= 1 - scoreRange) ? 1 : -1;
+                scores[beatIndex] = result;
+                return result;
             }
+            
         }
 
+
+
+        public int[] GetScores()
+        {
+            return scores;
+        }
     }
 }
 

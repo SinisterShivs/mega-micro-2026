@@ -240,6 +240,10 @@ MonoBehaviour:
   _conductor: {fileID: 1295033712}
   _metronome: {fileID: 477766772}
   _judge: {fileID: 477766774}
+  isRunning: 0
+  inputPressed: 0
+  totalScore: 0
+  minScoreNeeded: 3
 --- !u!1 &419615099
 GameObject:
   m_ObjectHideFlags: 0
@@ -457,7 +461,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TeamTen.Judge
   conductor: {fileID: 1295033712}
   metronome: {fileID: 477766772}
-  inputOffset: 0
+  inputOffset: 0.2
 --- !u!1001 &910153096
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -575,7 +579,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TeamTen.Conductor
   targetBpm: 120
   playbackSpeed: 1
-  inputOffset: 0
   clipLength: 0
   songAC: {fileID: 8300000, guid: 4f81e6c4300d54b42a0b246abd9bb13f, type: 3}
   songBpm: 120

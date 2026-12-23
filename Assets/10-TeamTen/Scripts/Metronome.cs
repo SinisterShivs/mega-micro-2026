@@ -44,6 +44,7 @@ namespace TeamTen
                 Debug.Log("No BeatmapData!");
                 return;
             }
+
         }
 
         // Update is called once per frame
@@ -57,16 +58,19 @@ namespace TeamTen
             if (isRunning && conductor.songPosition >= nextBeatTime)
             {
                 // TODO: play different sound if beat is beat 1
-                PlaySound(currentBeatIndex);
+                PlaySound();
                 currentBeatIndex++;
                 nextBeatTime += conductor.secPerBeat;
             }
         }
 
-        private void PlaySound(int currentBeatIndex)
+        private void PlaySound()
         {
+            // guard to avoid going past beatmap data
+            if (data?.events == null || currentBeatIndex >= data.events.Length) return;
             int signatureNumerator = (data == null || data.timeSignature == null) ? 4 : data.timeSignature[0];
 
+            /*
             if (currentBeatIndex % signatureNumerator  == 0)
             {
                if (accentAS != null)
@@ -74,13 +78,17 @@ namespace TeamTen
                     accentAS.Play();
                 }
             }
-
-            else
+            */
+            string beatVal = data.events[currentBeatIndex].type;
+            
+            if (beatVal.Equals("cue"))
             {
-                if (beatAS != null)
-                {
-                    beatAS.Play();
-                }
+                accentAS.Play();
+            }
+
+            else if (beatVal.Equals("input"))
+            {
+                beatAS.Play();
             }
         }
 
@@ -110,6 +118,16 @@ namespace TeamTen
             accentAS.loop = false;
 
             isRunning = true;
+        }
+
+        public int[] loadScoreTable()
+        {
+            return new int[data.events.Length];
+        }
+
+        public string GetBeatType(int index)
+        {
+            return data.events[index].type;
         }
     }
 }
