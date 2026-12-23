@@ -6,8 +6,8 @@ namespace TeamTen
     [DefaultExecutionOrder(-100)]
     public class Conductor : MonoBehaviour
     {
-        public float targetBpm = 100f;
-        public float offset = 0f; // seconds of silence before first beat
+        public float targetBpm = 120f;
+        [SerializeField] private float offset = 0.5f; // seconds of silence before first beat
         public float inputOffset = 0f; // latency compensation for judging
         public double secPerBeat { get; private set; } // determined from bpm
         public double songPosition { get; private set; } // the song position, set directly from corresponding variable on Audio object.
