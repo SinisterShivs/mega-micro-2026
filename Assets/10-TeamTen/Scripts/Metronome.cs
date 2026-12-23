@@ -36,7 +36,7 @@ namespace TeamTen
             SetupAudioSource();
 
             // parse data from beatmapJson
-            data = JsonUtility.FromJson<BeatmapData>(beatmapJson.text);z
+            data = JsonUtility.FromJson<BeatmapData>(beatmapJson.text);
 
             if (data == null || data.events == null)
             {
